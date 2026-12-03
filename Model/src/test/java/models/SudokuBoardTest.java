@@ -258,4 +258,32 @@ public class SudokuBoardTest {
         assertFalse(sudokuBoard.equals(clonedBoard));
         assertNotEquals(sudokuBoard.hashCode(), clonedBoard.hashCode());
     }
+
+
+    /**
+     * Tests whether the board correctly identifies when a Sudoku game
+     * has been completed.
+     *
+     * An empty board should not be considered complete.
+     * A fully filled and valid Sudoku board should be considered complete.
+     */
+    @Test
+    void testCheckEndGame() throws FillingBoardSudokuException {
+
+        // Create a new, empty Sudoku board.
+        SudokuBoard emptyBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+
+        // Verify that an empty board is not considered a completed game.
+        assertFalse(emptyBoard.checkEndGame(),
+                "An empty board should not be considered a completed game.");
+
+        // Create another Sudoku board and fill it using the solver.
+        SudokuBoard completedBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+        completedBoard.solveGame();
+
+        // Verify that a fully filled and valid board is considered complete.
+        assertTrue(completedBoard.checkEndGame(),
+                "A completely filled, valid board should be considered a completed game.");
+    }
+
 }
